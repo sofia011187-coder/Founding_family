@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Founding Family · Joy Robotics</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --black: #0A0A0A;
+    --gold: #C8A96E;
+    --gold-light: #E8D5A3;
+    --grey: #8A8580;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.4;
+  }
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '50';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(200px, 35vw, 400px);
+    font-weight: 300;
+    color: rgba(200, 169, 110, 0.06);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -20px;
+  }
+  .logo {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 80px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.2s;
+  }
+  .hero-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.4s;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 10vw, 96px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.6s;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: clamp(14px, 2vw, 16px);
+    color: rgba(245,240,232,0.6);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 60px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.8s;
+  }
+  .counter-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 60px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1s;
+  }
+  .counter-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .counter-text {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey);
+    line-height: 1.6;
+  }
+  .counter-divider { width: 1px; height: 48px; background: rgba(200,169,110,0.3); }
+  .form-wrap {
+    max-width: 520px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.2s;
+  }
+  .form-row {
+    display: flex;
+    border: 1px solid rgba(200,169,110,0.3);
+    transition: border-color 0.3s ease;
+  }
+  .form-row:focus-within { border-color: var(--gold); }
+  .form-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 18px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 1px;
+  }
+  .form-input::placeholder { color: rgba(245,240,232,0.3); }
+  .form-btn {
+    background: var(--gold);
+    border: none;
+    padding: 18px 32px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--black);
+    cursor: pointer;
+    transition: background 0.3s ease;
+    white-space: nowrap;
+    min-width: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .form-btn:hover { background: var(--gold-light); }
+  .form-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .spinner {
+    width: 12px; height: 12px;
+    border: 2px solid rgba(10,10,10,0.3);
+    border-top-color: var(--black);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+    flex-shrink: 0;
+  }
+  .error-msg {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #E8A0A0;
+    display: none;
+  }
+  .form-note { margin-top: 16px; font-size: 11px; color: rgba(245,240,232,0.3); }
+  .success-block {
+    display: none;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+  }
+  .success-block.show { display: flex; }
+  .success-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .success-text { font-size: 13px; color: rgba(245,240,232,0.7); line-height: 1.6; }
+  .success-text strong { display: block; color: var(--cream); font-weight: 400; margin-bottom: 4px; }
+  .section-divider {
+    display: flex; align-items: center; gap: 24px;
+    padding: 0 40px; margin-bottom: 80px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: rgba(200,169,110,0.15);
+  }
+  .section-divider span {
+    font-size: 10px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--gold); opacity: 0.6;
+  }
+  .what-section { padding: 0 40px 100px; }
+  .what-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; max-width: 900px; }
+  .what-item {
+    padding: 48px 36px;
+    border: 1px solid rgba(200,169,110,0.1);
+    position: relative; overflow: hidden;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.4s ease;
+  }
+  .what-item.visible { opacity: 1; transform: translateY(0); }
+  .what-item:hover { border-color: rgba(200,169,110,0.3); }
+  .what-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; font-weight: 300;
+    color: rgba(200,169,110,0.1);
+    line-height: 1; position: absolute; top: 16px; right: 20px;
+  }
+  .what-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; margin-bottom: 16px; line-height: 1.3; }
+  .what-desc { font-size: 12px; color: rgba(245,240,232,0.5); line-height: 1.8; }
+  .who-section { padding: 0 40px 100px; }
+  .who-label { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--grey); margin-bottom: 40px; }
+  .who-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 300; line-height: 1.4;
+    max-width: 700px; color: rgba(245,240,232,0.85);
+  }
+  .who-text em { font-style: italic; color: var(--gold); }
+  .founder-section { padding: 0 40px 100px; display: flex; align-items: flex-start; gap: 60px; }
+  .founder-line {
+    width: 1px; height: 120px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    flex-shrink: 0; margin-top: 8px;
+  }
+  .founder-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 26px);
+    font-style: italic; font-weight: 300;
+    line-height: 1.6; color: rgba(245,240,232,0.7);
+    max-width: 600px; margin-bottom: 24px;
+  }
+  .founder-name { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+  .bottom-cta {
+    padding: 80px 40px;
+    border-top: 1px solid rgba(200,169,110,0.1);
+    display: flex; flex-direction: column;
+    align-items: center; text-align: center; gap: 40px;
+  }
+  .bottom-cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 300; line-height: 1.2;
+  }
+  .bottom-cta-title em { font-style: italic; color: var(--gold); }
+  .spots-left { display: flex; align-items: center; gap: 12px; }
+  .spot-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: pulse 2s ease infinite; }
+  .spot-text { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--grey); }
+  .spot-text strong { color: var(--gold); font-weight: 500; }
+  .bottom-form-wrap { width: 100%; max-width: 520px; }
+  footer {
+    padding: 40px;
+    border-top: 1px solid rgba(200,169,110,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: rgba(245,240,232,0.3); }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(245,240,232,0.3); text-decoration: none; transition: color 0.3s ease;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(0.8); } }
+  @media (max-width: 640px) {
+    .hero { padding: 60px 24px 40px; }
+    .hero::after { display: none; }
+    .what-grid { grid-template-columns: 1fr; }
+    .what-section,.who-section,.founder-section { padding-left:24px; padding-right:24px; }
+    .founder-section { flex-direction:column; gap:24px; }
+    .founder-line { width:40px; height:1px; margin-top:0; background:linear-gradient(to right,var(--gold),transparent); }
+    .section-divider { padding:0 24px; }
+    .form-row { flex-direction:column; }
+    .form-btn { padding:16px; }
+    footer { flex-direction:column; gap:20px; text-align:center; }
+    .footer-links { gap:20px; }
+    .bottom-cta { padding:60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="logo">Joy Robotics</div>
+  <div class="hero-label">Ограниченный доступ · 50 семей</div>
+  <h1 class="hero-title">Founding<br><em>Family</em></h1>
+  <p class="hero-sub">Первые 50 семей, которые получат GR-3 — домашнего робота с эмоциональным интеллектом. Пронумерованные. Особые. Навсегда первые.</p>
+  <div class="counter-row">
+    <div>
+      <div class="counter-num" id="spots1">50</div>
+      <div class="counter-text">мест<br>осталось</div>
+    </div>
+    <div class="counter-divider"></div>
+    <div>
+      <div class="counter-num">#001</div>
+      <div class="counter-text">следующий<br>номер</div>
+    </div>
+  </div>
+  <div class="form-wrap">
+    <div class="form-row" id="row1">
+      <input class="form-input" type="email" placeholder="ваш email" id="em1" />
+      <button class="form-btn" id="btn1" onclick="submit('em1','row1','ok1','er1','btn1','sp1','nt1')">
+        <span id="bt1">Войти</span><div class="spinner" id="sp1"></div>
+      </button>
+    </div>
+    <div class="error-msg" id="er1"></div>
+    <div class="success-block" id="ok1">
+      <div class="success-icon">✓</div>
+      <div class="success-text"><strong>Вы в списке.</strong>Мы свяжемся с вами лично, когда придёт ваша очередь.</div>
+    </div>
+    <p class="form-note" id="nt1">Никакого спама. Только когда это важно.</p>
+  </div>
+</section>
+
+<div class="section-divider"><span>Что это значит</span></div>
+
+<section class="what-section">
+  <div class="what-grid">
+    <div class="what-item">
+      <div class="what-num">01</div>
+      <div class="what-title">Ранний доступ к GR-3</div>
+      <div class="what-desc">Вы получаете робота первыми — до открытой продажи. Пронумерованный экземпляр с вашим именем.</div>
+    </div>
+    <div class="what-item" style="transition-delay:0.1s">
+      <div class="what-num">02</div>
+      <div class="what-title">Ваши сценарии войдут в продукт</div>
+      <div class="what-desc">Как живёт ваша семья — станет частью Joy OS. Мы учимся у вас, не у лаборатории.</div>
+    </div>
+    <div class="what-item" style="transition-delay:0.2s">
+      <div class="what-num">03</div>
+      <div class="what-title">Прямой контакт с основателем</div>
+      <div class="what-desc">Вы разговариваете со мной напрямую. Не с поддержкой. Не с командой. Со мной.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>Для кого</span></div>
+
+<section class="who-section">
+  <div class="who-label">Founding Family — это</div>
+  <div class="who-text">Семьи, которые верят что дом должен <em>заботиться</em> о людях — а не наоборот. Которые устали от рутины и хотят вернуть себе время. На детей. На себя. На то, что важно.</div>
+</section>
+
+<section class="founder-section">
+  <div class="founder-line"></div>
+  <div>
+    <div class="founder-quote">«Я придумала Joy когда мыла раковину. Не потому что хотела робота — а потому что хотела никогда больше этого не делать.»</div>
+    <div class="founder-name">Sofya Bryzgalova · Founder & CEO</div>
+  </div>
+</section>
+
+<div class="section-divider"><span>Осталось мест</span></div>
+
+<section class="bottom-cta">
+  <div class="spots-left">
+    <div class="spot-dot"></div>
+    <div class="spot-text">Доступно <strong id="spots2">50</strong> из 50 мест</div>
+  </div>
+  <div class="bottom-cta-title">Станьте одной из<br><em>первых семей</em></div>
+  <div class="bottom-form-wrap">
+    <div class="form-row" id="row2">
+      <input class="form-input" type="email" placeholder="ваш email" id="em2" />
+      <button class="form-btn" id="btn2" onclick="submit('em2','row2','ok2','er2','btn2','sp2',null)">
+        <span id="bt2">Войти</span><div class="spinner" id="sp2"></div>
+      </button>
+    </div>
+    <div class="error-msg" id="er2"></div>
+    <div class="success-block" id="ok2">
+      <div class="success-icon">✓</div>
+      <div class="success-text"><strong>Вы в списке.</strong>Мы свяжемся с вами лично, когда придёт ваша очередь.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Joy Robotics · 2026</div>
+  <div class="footer-links">
+    <a href="https://t.me/sofya_visionary" target="_blank">Telegram</a>
+    <a href="https://instagram.com/sofya_bry" target="_blank">Instagram</a>
+    <a href="https://threads.net/@sofya_bry" target="_blank">Threads</a>
+  </div>
+</footer>
+
+<script>
+  const TOKEN = '8507102022:AAHbY7G-Jj5_Mkqz4CPqMaIoYm_3jRdSLBU';
+  const CID = '1275020001';
+  let spots = 50;
+  let emails = [];
+
+  async function submit(emId, rowId, okId, erId, btnId, spId, ntId) {
+    const email = document.getElementById(emId).value.trim();
+    const er = document.getElementById(erId);
+    er.style.display = 'none';
+
+    if (!email) { showErr(erId, 'Введите email'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr(erId, 'Некорректный email'); return; }
+    if (emails.includes(email)) { showErr(erId, 'Этот email уже в списке'); return; }
+
+    const btn = document.getElementById(btnId);
+    const bt = document.getElementById(btnId.replace('btn','bt'));
+    const sp = document.getElementById(spId);
+    btn.disabled = true;
+    bt.style.display = 'none';
+    sp.style.display = 'block';
+
+    const n = 51 - spots;
+    const d = new Date().toLocaleString('ru-RU', {timeZone:'Europe/Moscow'});
+    const msg = `🤖 *Joy Robotics — Founding Family*\n\n📧 Email: \`${email}\`\n🔢 Место: #${String(n).padStart(3,'0')}\n📅 ${d} МСК`;
+
+    try {
+      const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({chat_id: CID, text: msg, parse_mode: 'Markdown'})
+      });
+      const data = await r.json();
+      if (data.ok) {
+        emails.push(email);
+        spots--;
+        document.getElementById('spots1').textContent = spots;
+        document.getElementById('spots2').textContent = spots;
+        document.getElementById(rowId).style.display = 'none';
+        if (ntId) document.getElementById(ntId).style.display = 'none';
+        document.getElementById(okId).classList.add('show');
+      } else { throw new Error(); }
+    } catch {
+      btn.disabled = false;
+      bt.style.display = 'inline';
+      sp.style.display = 'none';
+      showErr(erId, 'Ошибка. Попробуйте ещё раз.');
+    }
+  }
+
+  function showErr(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  document.getElementById('em1').addEventListener('keypress', e => {
+    if (e.key==='Enter') submit('em1','row1','ok1','er1','btn1','sp1','nt1');
+  });
+  document.getElementById('em2').addEventListener('keypress', e => {
+    if (e.key==='Enter') submit('em2','row2','ok2','er2','btn2','sp2',null);
+  });
+
+  const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:0.1});
+  document.querySelectorAll('.what-item').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
